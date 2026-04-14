@@ -1,11 +1,38 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React, {useEffect, useState}  from 'react';
+import CardDragonBallZ from './components/CardDragonBallZ';
+import api from './services/api';
+
+
+import { StyleSheet, Text, View, FlatList, Image, TouchableOpacity, } from 'react-native';
 
 export default function App() {
+
+  const [characters, setCharacters] = useState([]);
+  useEffect(() => {
+    loadCharacters();
+  }, []);
+
+
+  const loadCharacters = async () => {
+    try {
+      const response = await api.get('characters');
+      setCharacters(response.data.items);
+      console.log(response.data.items);
+    } catch (error) {
+      console.error('Error fetching characters:', error);
+    }
+  }
+
   return (
     <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
+      <Text>DRAGON BALL Z</Text>
+
+      {characters.length > 0 ? (
+        <CardDragonBallZ characters={characters} />
+      ) : (
+        <Text>No characters found.</Text>
+      )}
+
     </View>
   );
 }
